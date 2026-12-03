@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --forest: #102B22;
+  --emerald: #23734F;
+  --emerald-deep: #1B5E3F;
+  --ivory: #F5F1E8;
+  --earth: #76543A;
+  --gold: #C6A66A;
+  --gold-light: #E0C48A;
+  --gold-deep: #8C6D2E;
+  --charcoal: #171D19;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--ivory);
+  color: var(--charcoal);
+  font-family: system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: 0.02em;
+}
+
+::selection { background: var(--emerald); color: var(--ivory); }
+
+.container-editorial { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: 1.5rem; }
+
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  background: var(--emerald); color: var(--ivory);
+  padding: 0.875rem 1.75rem; border-radius: 9999px;
+  font-weight: 500; letter-spacing: 0.02em; transition: all 0.25s ease;
+}
+.btn-primary:hover { background: var(--forest); transform: translateY(-1px); }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  border: 1px solid rgba(245, 241, 232, 0.5); color: var(--ivory);
+  padding: 0.875rem 1.75rem; border-radius: 9999px;
+  font-weight: 500; transition: all 0.25s ease;
+}
+.btn-ghost:hover { background: rgba(245, 241, 232, 0.15); border-color: var(--ivory); }
+
+.btn-outline {
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--forest); color: var(--forest);
+  padding: 0.875rem 1.75rem; border-radius: 9999px;
+  font-weight: 500; transition: all 0.25s ease;
+}
+.btn-outline:hover { background: var(--forest); color: var(--ivory); }
+
+.eyebrow-light {
+  color: var(--emerald-deep);
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.eyebrow-dark {
+  color: var(--gold-light);
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.section-title { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; color: var(--forest); max-width: 48rem; }
