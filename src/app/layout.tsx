@@ -2,11 +2,24 @@ import "./globals.css";
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { org } from "@/lib/org";
 
 export const metadata: Metadata = {
-  title: { default: "Rubanda Gorilla Action and Development Group", template: "%s | Rubanda Gorilla Action" },
-  description: "Protecting mountain gorillas, restoring forests, and empowering communities around Bwindi Impenetrable National Park, Rubanda District, Uganda.",
-  keywords: ["Rubanda", "Bwindi", "mountain gorilla", "Uganda conservation", "community development", "gorilla trekking"],
+  title: {
+    default: `${org.name} (${org.shortName}) — ${org.district}, Uganda`,
+    template: `%s | ${org.shortName}`,
+  },
+  description: `${org.name} (${org.shortName}) is a Community Based Organisation in ${org.district}, Uganda, promoting environmental conservation, disability inclusion, community health, nutrition, education and sustainable development.`,
+  keywords: [
+    "RUGODE", "Rubanda", "Uganda CBO", "disability inclusion Uganda",
+    "environmental conservation Uganda", "community health nutrition",
+    "Rubanda District", "ICAD Uganda"
+  ],
+  openGraph: {
+    title: `${org.name} (${org.shortName})`,
+    description: org.tagline,
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

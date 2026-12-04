@@ -1,68 +1,94 @@
 import Link from "next/link";
+import { org, programmes } from "@/lib/org";
 
 export default function HomePage() {
   return (
     <>
+      {/* HERO */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=2000&q=80')" }} />
-        <div className="absolute inset-0 bg-gradient-to-b from-forest/70 via-forest/40 to-forest/90" />
+        <div className="absolute inset-0 bg-gradient-to-b from-forest/80 via-forest/50 to-forest/95" />
         <div className="relative z-10 container-editorial text-center text-ivory pt-24">
-          <p className="text-gold-light uppercase tracking-[0.3em] text-xs mb-6">Rubanda District · Uganda</p>
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl leading-tight max-w-5xl mx-auto">Protecting Nature.<br />Empowering Communities.<br />Building Tomorrow.</h1>
-          <p className="mt-8 text-lg sm:text-xl text-ivory/85 max-w-2xl mx-auto">Working towards a future where wildlife, people and nature thrive together around Bwindi Impenetrable National Park.</p>
+          <p className="text-gold-light uppercase tracking-[0.3em] text-xs mb-6">{org.shortName} · {org.district}</p>
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl leading-tight max-w-5xl mx-auto">Building Inclusive Communities.<br />Advancing Sustainable Development.</h1>
+          <p className="mt-8 text-lg sm:text-xl text-ivory/90 max-w-3xl mx-auto">{org.name} ({org.shortName}) is a community-based organisation in Rubanda District, Uganda, committed to promoting environmental conservation, disability inclusion, community health, nutrition, education and sustainable development.</p>
           <div className="mt-12 flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/programmes" className="btn-primary">Explore Our Work</Link>
-            <Link href="/get-involved" className="btn-ghost">Become a Partner</Link>
+            <Link href="/programmes" className="btn-primary">Explore Our Programmes</Link>
+            <Link href="/partnerships" className="btn-ghost">Partner With Us</Link>
           </div>
         </div>
       </section>
 
-      <section className="bg-forest text-ivory py-24">
-        <div className="container-editorial">
-          <p className="text-gold-light uppercase tracking-[0.3em] text-xs mb-4">Measurable Impact</p>
-          <h2 className="text-3xl sm:text-5xl max-w-3xl leading-tight">Real outcomes, documented on the ground.</h2>
-          <p className="mt-4 max-w-2xl text-ivory/70">Figures are published only when independently verified.</p>
-          <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {[{ v: "—", l: "Hectares under restoration" }, { v: "—", l: "Community members reached" }, { v: "—", l: "Trees planted" }, { v: "—", l: "Active project sites" }].map((s) => (
-              <div key={s.l} className="border-t border-ivory/20 pt-6">
-                <p className="text-5xl text-gold">{s.v}</p>
-                <p className="mt-3 text-sm text-ivory/70">{s.l}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
+      {/* WELCOME */}
       <section className="py-24 bg-ivory">
+        <div className="container-editorial grid gap-12 md:grid-cols-2 items-start">
+          <div>
+            <p className="eyebrow-light">Welcome to {org.shortName}</p>
+            <h2 className="section-title">Development is most meaningful when communities shape their own future.</h2>
+          </div>
+          <div className="text-charcoal/80 leading-relaxed space-y-4">
+            <p>{org.shortName} works to encourage community-led approaches to development by promoting awareness, inclusion, environmental responsibility and initiatives that address important social and community needs.</p>
+            <p>Our work is guided by the understanding that environmental wellbeing, human dignity, health, education and social participation are interconnected elements of sustainable development.</p>
+            <p>We work towards a society in which every individual has the opportunity to contribute to community development and benefit from a healthier, more inclusive and sustainable environment.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* AREAS OF FOCUS */}
+      <section className="py-24 bg-forest text-ivory">
         <div className="container-editorial">
-          <p className="eyebrow-light">Our Programmes</p>
-          <h2 className="section-title">Conservation and community, inseparable.</h2>
+          <p className="eyebrow-dark">Our Areas of Focus</p>
+          <h2 className="text-3xl sm:text-5xl max-w-3xl leading-tight">Four programme areas. One integrated approach.</h2>
+          <p className="mt-4 max-w-2xl text-ivory/80">RUGODE&apos;s registered organisational objectives provide the foundation for its programme areas.</p>
           <div className="mt-16 grid gap-6 md:grid-cols-2">
-            {[
-              { t: "Wildlife & Gorilla Conservation", d: "Supporting protection of mountain gorilla habitat and wildlife corridors around Bwindi.", c: "bg-emerald" },
-              { t: "Forest Protection & Restoration", d: "Reforestation, native tree planting and restoration of degraded buffer zones.", c: "bg-earth" },
-              { t: "Community Empowerment", d: "Livelihoods, skills development and women's and youth initiatives for local families.", c: "bg-forest" },
-              { t: "Environmental Education", d: "Awareness, school programmes and training for the next generation of stewards.", c: "bg-gold" },
-            ].map((p) => (
-              <div key={p.t} className="rounded-2xl bg-white p-10 shadow-sm hover:shadow-xl transition-shadow">
-                <div className={p.c + " w-12 h-1 rounded mb-6"} />
-                <h3 className="text-2xl text-forest">{p.t}</h3>
-                <p className="mt-4 text-charcoal/80 leading-relaxed">{p.d}</p>
-                <Link href="/programmes" className="mt-8 inline-block text-emerald text-sm font-medium">Learn more →</Link>
+            {programmes.map((p) => (
+              <div key={p.id} className="bg-forest/50 border border-ivory/15 rounded-2xl p-8">
+                <div className="w-12 h-1 rounded mb-6 bg-gold-light" />
+                <h3 className="text-2xl text-ivory">{p.title}</h3>
+                <p className="mt-3 text-sm text-gold-light italic">{p.tagline}</p>
+                <p className="mt-4 text-ivory/80 leading-relaxed">{p.intro.substring(0, 180)}…</p>
+                <Link href={"/programmes#" + p.id} className="mt-6 inline-block text-gold-light text-sm font-medium">Learn more →</Link>
               </div>
             ))}
           </div>
         </div>
       </section>
 
+      {/* REGISTRATION STRIP */}
+      <section className="py-16 bg-ivory border-b border-charcoal/10">
+        <div className="container-editorial grid gap-8 md:grid-cols-4 text-center">
+          <div><p className="text-xs uppercase tracking-widest text-emerald-deep mb-2">Registered</p><p className="text-2xl text-forest">{org.registrationDate}</p></div>
+          <div><p className="text-xs uppercase tracking-widest text-emerald-deep mb-2">Registration No.</p><p className="text-lg text-forest">{org.registrationNumber}</p></div>
+          <div><p className="text-xs uppercase tracking-widest text-emerald-deep mb-2">Type</p><p className="text-lg text-forest">Community Based Organisation</p></div>
+          <div><p className="text-xs uppercase tracking-widest text-emerald-deep mb-2">Location</p><p className="text-lg text-forest">{org.district}, Uganda</p></div>
+        </div>
+      </section>
+
+      {/* MISSION / VISION */}
+      <section className="py-24 bg-ivory">
+        <div className="container-editorial grid gap-12 md:grid-cols-2">
+          <div className="border-t-2 border-emerald pt-6">
+            <h3 className="text-2xl text-forest">Our Mission</h3>
+            <p className="mt-4 text-charcoal/80 leading-relaxed">To promote inclusive and sustainable community development through environmental conservation, disability inclusion, health awareness, nutrition, education and community empowerment.</p>
+            <p className="mt-4 text-xs text-charcoal/60 italic">Proposed mission statement — subject to formal organisational approval.</p>
+          </div>
+          <div className="border-t-2 border-emerald pt-6">
+            <h3 className="text-2xl text-forest">Our Vision</h3>
+            <p className="mt-4 text-charcoal/80 leading-relaxed">A healthy, inclusive and sustainable society in which communities are empowered, persons with disabilities participate fully and the environment is protected for future generations.</p>
+            <p className="mt-4 text-xs text-charcoal/60 italic">Proposed vision statement — subject to formal organisational approval.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
       <section className="relative py-32 overflow-hidden">
         <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=2000&q=80')" }} />
-        <div className="absolute inset-0 bg-forest/80" />
+        <div className="absolute inset-0 bg-forest/85" />
         <div className="relative z-10 container-editorial text-center text-ivory">
-          <h2 className="text-3xl sm:text-5xl max-w-3xl mx-auto leading-tight">Be part of the story.</h2>
-          <p className="mt-6 max-w-xl mx-auto text-ivory/85">Whether you are a donor, partner, volunteer or neighbour — there is a place for you in this work.</p>
+          <h2 className="text-3xl sm:text-5xl max-w-3xl mx-auto leading-tight">Together, we can create lasting change.</h2>
+          <p className="mt-6 max-w-xl mx-auto text-ivory/90">We welcome collaboration with individuals, institutions, development organisations and partners who share our commitment to positive community change.</p>
           <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/get-involved" className="btn-primary">Get Involved</Link>
+            <Link href="/partnerships" className="btn-primary">Become a Partner</Link>
             <Link href="/contact" className="btn-ghost">Contact Us</Link>
           </div>
         </div>
